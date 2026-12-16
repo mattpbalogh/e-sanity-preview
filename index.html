@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-sanity – Test Landing Page</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f2ec;
+    --card: #fffdf9;
+    --ink: #1f1e1c;
+    --soft: #5f5b55;
+    --faint: #8f8a82;
+    --rule: #e3ddd2;
+    --accent: #2f5d62;       /* deep slate teal */
+    --accent-soft: #e6eeee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 660px; margin: 0 auto; padding: 44px 18px 40px; }
+
+  /* ---------- Header ---------- */
+  header { margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+  .pre {
+    font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .brand {
+    font-family: "Newsreader", Georgia, serif; font-weight: 500;
+    font-size: clamp(2.6rem, 9vw, 3.4rem); line-height: 1.02; letter-spacing: -.02em;
+    margin: 6px 0 8px;
+  }
+  .brand em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .sub { color: var(--soft); font-size: .98rem; }
+  .sub .author { color: var(--ink); font-weight: 500; }
+  .tag {
+    display: inline-block; margin-top: 14px;
+    font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--soft); border: 1px solid var(--rule); background: var(--card);
+    padding: 4px 10px; border-radius: 999px;
+  }
+
+  /* ---------- Video list ---------- */
+  .list { list-style: none; }
+  .list a {
+    display: grid;
+    grid-template-columns: 112px 2.6em 1fr auto;
+    align-items: center; gap: 14px;
+    padding: 8px 10px; margin: 0 -10px;
+    border-radius: 10px;
+    color: inherit; text-decoration: none;
+    transition: background .15s ease;
+  }
+  .list a:hover { background: var(--card); box-shadow: 0 1px 3px rgba(31,30,28,.06); }
+  .list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .thumb {
+    position: relative; display: block; aspect-ratio: 16 / 9;
+    border-radius: 6px; overflow: hidden;
+    background: var(--rule);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  .list a:hover .thumb img { transform: scale(1.04); }
+  .thumb.none img { display: none; }
+  .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(255,253,249,.92);
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .play::after {
+    content: ""; position: absolute; left: 10px; top: 8px;
+    border-style: solid; border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent var(--accent);
+  }
+  .list a:hover .play, .list a:focus-visible .play, .thumb.none .play { opacity: 1; }
+
+  .num {
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    font-size: 1.05rem; color: var(--faint); text-align: right;
+  }
+  .title { font-weight: 500; }
+  .go { color: var(--faint); font-size: .9rem; transition: color .15s, transform .15s; }
+  .list a:hover .go { color: var(--accent); transform: translate(1px,-1px); }
+
+  /* Main episodes */
+  .main { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+  .main:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .main .title { font-family: "Newsreader", Georgia, serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -.005em; }
+  .main .num { color: var(--accent); font-size: 1.2rem; }
+
+  /* Supplementaries: indented, smaller */
+  .supp a { grid-template-columns: 84px 2.6em 1fr auto; padding-left: 46px; }
+  .supp .title { font-size: .92rem; color: var(--soft); }
+  .supp a:hover .title { color: var(--ink); }
+
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--faint); font-size: .78rem; }
+
+  @media (max-width: 480px) {
+    .list a { grid-template-columns: 88px 2em 1fr; gap: 10px; }
+    .supp a { grid-template-columns: 68px 2em 1fr; padding-left: 22px; }
+    .go { display: none; }
+    .main .title { font-size: 1.08rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thumb img, .go, .play { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="pre">The inbox-zero path to</p>
+    <h1 class="brand">e-<em>sanity</em></h1>
+    <p class="sub">Managing your personal electronic records, with <span class="author">Dr Mattèo Balogh</span></p>
+    <span class="tag">Temporary test page</span>
+  </header>
+
+  <ol class="list">
+    <li class="main">
+      <a href="https://youtu.be/L1cVhXv8NHI" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/L1cVhXv8NHI/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">i</span>
+        <span class="text"><span class="title">Introduction</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/pF7oWh7QNNE" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/pF7oWh7QNNE/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">ii</span>
+        <span class="text"><span class="title">The legal validity of electronic records</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/ETDQe_HUJsg" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/ETDQe_HUJsg/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">iii</span>
+        <span class="text"><span class="title">Going paperless</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/gvyZGYPQVuE" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/gvyZGYPQVuE/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">1</span>
+        <span class="text"><span class="title">Decluttering email</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/dJsqf-9Wx3M" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/dJsqf-9Wx3M/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">1.1</span>
+        <span class="text"><span class="title">Keeping warranties</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/BzraYVYt2sQ" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/BzraYVYt2sQ/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">1.2</span>
+        <span class="text"><span class="title">Using lists</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/jXJdzzFkt6E" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/jXJdzzFkt6E/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">2</span>
+        <span class="text"><span class="title">Unsubscribing</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/RXm4cCvDW0E" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/RXm4cCvDW0E/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">2.1</span>
+        <span class="text"><span class="title">Your email</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/3WqkurBbmas" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/3WqkurBbmas/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">3</span>
+        <span class="text"><span class="title">Pull records and merging</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/7TURKSpamsg" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/7TURKSpamsg/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">3.1</span>
+        <span class="text"><span class="title">Merging PDFs</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/qwa0jwBzfo8" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/qwa0jwBzfo8/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">3.2</span>
+        <span class="text"><span class="title">Scanning documents</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/5QpszWr5Y5c" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/5QpszWr5Y5c/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">4</span>
+        <span class="text"><span class="title">Safekeeping records</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/t6A-D5PHIqM" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/t6A-D5PHIqM/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">4.1</span>
+        <span class="text"><span class="title">Setting up a NAS Home server</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/vHpns4ofiiY" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/vHpns4ofiiY/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">5</span>
+        <span class="text"><span class="title">Staying safe</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/vhq2gI4AWMQ" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/vhq2gI4AWMQ/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">5.1</span>
+        <span class="text"><span class="title">Your privacy</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/VekGtwAKMIc" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/VekGtwAKMIc/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">6</span>
+        <span class="text"><span class="title">Text Messages and call recordings</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/w_xKR3JeiLg" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/w_xKR3JeiLg/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">6.1</span>
+        <span class="text"><span class="title">Call recording regulation in Australia</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/jXqy4XjpGf4" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/jXqy4XjpGf4/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">6.2</span>
+        <span class="text"><span class="title">Grouping bookmarks and apps</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/GPQZxv0gDzk" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/GPQZxv0gDzk/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">7</span>
+        <span class="text"><span class="title">Your electronic estate</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="supp">
+      <a href="https://youtu.be/zmgReaSu8JA" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/zmgReaSu8JA/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">7.1</span>
+        <span class="text"><span class="title">Travel supplement</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="main">
+      <a href="https://youtu.be/-t8MuGIieD8" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/-t8MuGIieD8/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('none')"><span class="play" aria-hidden="true"></span></span>
+        <span class="num">8</span>
+        <span class="text"><span class="title">e-sanity wrap up</span></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ol>
+
+  <footer>Videos open on YouTube in a new tab. Draft for review only – please don't share this page.</footer>
+</main>
+</body>
+</html>
